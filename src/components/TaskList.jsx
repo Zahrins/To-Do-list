@@ -99,12 +99,12 @@ function TaskList({ tasks, onEdit, onDelete }) {
                           : [...prev, item.id]
                       );
                     }}
-                    className={`ml-4 hidden lg:block lg:flex items-center gap-1  transition-all duration-300 ease-in-out overflow-hidden
+                    className={`ml-4 hidden lg:flex items-center gap-1  transition-all duration-300 ease-in-out overflow-hidden
                       ${
                         activeTaskIds.includes(item.id)
                           ? "px-2 rounded-lg bg-[#5A7ACD]"
                           : "w-6 rounded-full "
-                      }`}>
+                      }`}>  
                     
                     <span className="material-symbols-outlined text-sm text-[#5A7ACD]">
                       <span class="material-symbols-outlined">steppers</span>

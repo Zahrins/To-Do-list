@@ -16,7 +16,9 @@ const NAMES_COLLECTION = "ToDoList";
 export async function addTask(newTask) {
   try {
     await addDoc(collection(db, NAMES_COLLECTION), {
-      task: newTask,
+      task: newTask.task,
+      description: newTask.description,
+      date: newTask.date,
       timestamp: Date.now()
     });
   } catch (e) {

@@ -8,12 +8,18 @@ function AddTaskForm({ onAddTask }) {
     const navigate = useNavigate();
 
 
+    const [dateInput, setDateInput] = useState('');
     const handleSubmit = (e) => {
         e.preventDefault();
         if (taskInput.trim() === '') return;
-        onAddTask(taskInput, DescriptionInput);
+        onAddTask({
+            task: taskInput,
+            description: DescriptionInput,
+            date: dateInput
+        });
         setTaskInput('');
         setDescriptionInput('');
+        setDateInput('');
         navigate('/dashboard');
     };
 
@@ -39,7 +45,7 @@ return (
                     required
                 />
                 <a className='mb-2 text-slate-600'>Choose a date you might regret</a>
-                <input type='date' className='border border-gray-200 rounded-lg p-2 focus:ring focus:outline-none focus:ring-[#5A7ACD] text-slate-700'></input>
+                <input type='date' value={dateInput} onChange={e => setDateInput(e.target.value)} className='border border-gray-200 rounded-lg p-2 focus:ring focus:outline-none focus:ring-[#5A7ACD] text-slate-700'></input>
             </div>
         
             <button

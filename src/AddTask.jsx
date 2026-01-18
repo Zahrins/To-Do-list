@@ -6,10 +6,10 @@ function AddTask() {
   const [error, setError] = useState("");
 
   // CREATE
-    const handleAddTask = async (newTask) => {
-      if (newTask.trim()) {
+    const handleAddTask = async (taskObj) => {
+      if (taskObj.task.trim()) {
         try {
-          await addTask(newTask.trim());
+          await addTask(taskObj);
           setError("");
         } catch (e) {
           setError("Failed to add task. Please try again.");

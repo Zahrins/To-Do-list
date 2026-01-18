@@ -5,15 +5,14 @@ import { getAnalytics } from "firebase/analytics";
 // https://firebase.google.com/docs/web/setup#available-libraries
 
 // Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyCmWi_C4At1m_HrfXc8-Ri7cuNBqroBfGQ",
-  authDomain: "todo-list-55da0.firebaseapp.com",
-  projectId: "todo-list-55da0",
-  storageBucket: "todo-list-55da0.appspot.com",
-  messagingSenderId: "335541385890",
-  appId: "1:335541385890:web:98331c3953f8d9a1e235fb",
-  measurementId: "G-8DYM8SF3M1"
+  apiKey: import.meta.env.VITE_API_KEY,
+  authDomain: import.meta.env.VITE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_APP_ID,
+  measurementId: import.meta.env.VITE_MEASUREMENT_ID
 };
 
 // Initialize Firebase
@@ -25,7 +24,6 @@ if (typeof window !== 'undefined') {
   analytics = getAnalytics(app);
 }
 
-// Example: Export app and add Firestore/Auth if needed
 import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 export const db = getFirestore(app);
